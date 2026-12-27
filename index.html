@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="FootyPredict Analytics football match analysis">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>FootyPredict Analytics</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo">⚽</div><div><b>FootyPredict</b><small>ANALYTICS · v0.2</small></div></div><span class="pill">MOBILE EDITION</span></header>
+<main>
+<section class="hero"><p class="eyebrow">MATCH ANALYSIS WORKSPACE</p><h1>Understand the numbers.<br><span>Assess the match.</span></h1><p class="muted">A football statistics calculator for your selected fixtures.</p></section>
+<section class="panel">
+<div class="section-head"><h2>Match setup</h2><span class="tag">Manual data mode</span></div>
+<label>Competition<select id="league"><option>English Premier League</option><option>Spanish La Liga</option><option>German Bundesliga</option><option>Italian Serie A</option><option>UEFA Champions League</option></select></label>
+<div class="two"><label>Home team<input id="home" placeholder="e.g. Arsenal"></label><label>Away team<input id="away" placeholder="e.g. Brighton"></label></div>
+<div class="two"><label>Match date<input id="date" type="date"></label><label>Over 2.5 odds<input id="odds" type="number" step=".01" min="1.01" placeholder="e.g. 1.85"></label></div>
+</section>
+<section class="panel">
+<h2>Home team statistics</h2><p class="muted small">Per-match averages unless marked %.</p>
+<div class="two"><label>Last 10 goals scored<input id="h10gf" type="number" step=".01" value="1.8"></label><label>Last 10 goals conceded<input id="h10ga" type="number" step=".01" value="1.1"></label></div>
+<div class="two"><label>Home-only goals scored<input id="hhgf" type="number" step=".01" value="2"></label><label>Home-only goals conceded<input id="hhga" type="number" step=".01" value="0.9"></label></div>
+<div class="two"><label>Recent xG<input id="hxg" type="number" step=".01" value="1.75"></label><label>Recent xGA<input id="hxga" type="number" step=".01" value="1.05"></label></div>
+<div class="two"><label>Over 2.5 %<input id="ho25" type="number" min="0" max="100" value="60"></label><label>BTTS %<input id="hbtts" type="number" min="0" max="100" value="55"></label></div>
+</section>
+<section class="panel">
+<h2>Away team statistics</h2><p class="muted small">Per-match averages unless marked %.</p>
+<div class="two"><label>Last 10 goals scored<input id="a10gf" type="number" step=".01" value="1.4"></label><label>Last 10 goals conceded<input id="a10ga" type="number" step=".01" value="1.5"></label></div>
+<div class="two"><label>Away-only goals scored<input id="aagf" type="number" step=".01" value="1.3"></label><label>Away-only goals conceded<input id="aaga" type="number" step=".01" value="1.6"></label></div>
+<div class="two"><label>Recent xG<input id="axg" type="number" step=".01" value="1.35"></label><label>Recent xGA<input id="axa" type="number" step=".01" value="1.5"></label></div>
+<div class="two"><label>Over 2.5 %<input id="ao25" type="number" min="0" max="100" value="50"></label><label>BTTS %<input id="abtts" type="number" min="0" max="100" value="50"></label></div>
+<label>League Over 2.5 %<input id="lo25" type="number" min="0" max="100" value="52"></label>
+<button id="calculate" class="primary">Calculate match probabilities</button>
+</section>
+<section class="panel results" id="results" aria-live="polite">
+<div class="section-head"><h2>Prediction overview</h2><span class="tag">Poisson estimate</span></div>
+<p class="muted">Enter the statistics and calculate to see estimated probabilities.</p>
+<div id="output"></div>
+</section>
+<section class="notice"><b>Data transparency</b><p>This first mobile build is a working calculator, not yet connected to live football feeds. Enter verified statistics from your chosen sources. Automated fixtures, xG, injuries and odds integrations will be added in a later backend release. Predictions are estimates, not guarantees.</p></section>
+</main>
+<nav><a href="#league">Match</a><a href="#results">Predictions</a><a href="#home">Statistics</a></nav>
+<script src="app.js"></script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}</script>
+</body></html>
